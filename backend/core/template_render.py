@@ -1,12 +1,12 @@
 from io import BytesIO
 from typing import Any, Dict, Final, List, Tuple
 
-import docxtpl
+import docform
 import jinja2
 import pymorphy2
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from num2words import num2words
 
 morph = pymorphy2.MorphAnalyzer()
@@ -203,7 +203,7 @@ class DocumentTemplate:
 
     def __init__(self, template_file_name: str):
         self._tempalte_file_name = template_file_name
-        self._template: DocxTemplate = docxtpl.DocxTemplate(template_file_name)
+        self._template: DocxTemplate = docform.DocxTemplate(template_file_name)
         self._jinja_env = jinja2.Environment()
         self._customfilters = CustomFilters()
         self._jinja_env.filters.update(self._customfilters.get_filters())
